@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Simulation Interactive de la Force Électrostatique</title>
+  <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+  <div class="header-controls">
+    <button class="icon-btn" id="themeBtn" title="Toggle Theme">🌓</button>
+    <button class="icon-btn" id="langBtn" title="Change Language">ANG</button>
+  </div>
+
+  <div class="container">
+    <h2 data-i18n="title">⚡ Simulation Interactive de la Force Électrostatique ⚡</h2>
+
+    <!-- Section théorique -->
+    <div class="theory-section">
+      <h3 data-i18n="theoryTitle">📚 Théorie de l'Électrostatique</h3>
+      
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h4>⚡ <span data-i18n="coulombLaw">Loi de Coulomb</span></h4>
+          <p data-i18n="coulombDesc">La force électrique entre deux charges ponctuelles est directement proportionnelle au produit des charges et inversement proportionnelle au carré de la distance qui les sépare.</p>
+          <div class="formula">F = k × |q₁ × q₂| / r²</div>
+          <p data-i18n="coulombExplain">où k = 8.99 × 10⁹ N·m²/C² est la constante de Coulomb.</p>
+        </div>
+
+        <div class="theory-card">
+          <h4>🌊 <span data-i18n="electricField">Champ Électrique</span></h4>
+          <p data-i18n="fieldDesc">Le champ électrique représente la force par unité de charge en un point de l'espace. Il est créé par des charges électriques et décrit comment ces charges influencent l'espace environnant.</p>
+          <div class="formula">E = F / q = k × Q / r²</div>
+          <p data-i18n="fieldExplain">Le champ électrique s'exprime en Volt par mètre (V/m) ou en Newton par Coulomb (N/C).</p>
+        </div>
+
+        <div class="theory-card">
+          <h4>🔋 <span data-i18n="electricPotential">Potentiel Électrique</span></h4>
+          <p data-i18n="potentialDesc">Le potentiel électrique en un point représente l'énergie potentielle par unité de charge. C'est le travail nécessaire pour amener une charge depuis l'infini jusqu'à ce point.</p>
+          <div class="formula">V = k × Q / r</div>
+          <p data-i18n="potentialExplain">Le potentiel électrique s'exprime en Volt (V). La différence de potentiel crée un champ électrique.</p>
+        </div>
+
+        <div class="theory-card">
+          <h4>🎯 <span data-i18n="superposition">Principe de Superposition</span></h4>
+          <p data-i18n="superpositionDesc">Lorsque plusieurs charges sont présentes, la force totale exercée sur une charge est la somme vectorielle de toutes les forces individuelles exercées par chaque charge.</p>
+          <div class="formula">F⃗ₜₒₜₐₗ = F⃗₁ + F⃗₂ + F⃗₃ + ...</div>
+          <p data-i18n="superpositionExplain">Ce principe permet de calculer des systèmes complexes en additionnant les contributions de chaque charge.</p>
+        </div>
+      </div>
+
+      <table class="constants-table">
+        <thead>
+          <tr>
+            <th data-i18n="constantName">Constante</th>
+            <th data-i18n="constantSymbol">Symbole</th>
+            <th data-i18n="constantValue">Valeur</th>
+            <th data-i18n="constantUnit">Unité</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-i18n="coulombConstant">Constante de Coulomb</td>
+            <td>k</td>
+            <td>8.99 × 10⁹</td>
+            <td>N·m²/C²</td>
+          </tr>
+          <tr>
+            <td data-i18n="vacuumPermittivity">Permittivité du vide</td>
+            <td>ε₀</td>
+            <td>8.85 × 10⁻¹²</td>
+            <td>F/m</td>
+          </tr>
+          <tr>
+            <td data-i18n="elementaryCharge">Charge élémentaire</td>
+            <td>e</td>
+            <td>1.60 × 10⁻¹⁹</td>
+            <td>C</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section simulation -->
+    <div class="main-panel">
+      <div class="controls">
+        <div class="control-group">
+          <label data-i18n="positiveCharges">Charges positives</label>
+          <input type="number" id="nbPositive" value="3" min="0" max="15">
+        </div>
+        <div class="control-group">
+          <label data-i18n="negativeCharges">Charges négatives</label>
+          <input type="number" id="nbNegative" value="2" min="0" max="15">
+        </div>
+        <div class="control-group">
+          <label data-i18n="pointMCharge">Charge du point M</label>
+          <select id="chargeM">
+            <option value="1" data-i18n="positive">+ (positive)</option>
+            <option value="-1" data-i18n="negative">− (négative)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label data-i18n="scale">Échelle (1 cm = ?)</label>
+          <select id="scale">
+            <option value="0.1">0.1 m</option>
+            <option value="0.5">0.5 m</option>
+            <option value="1" selected>1 m</option>
+            <option value="2">2 m</option>
+          </select>
+        </div>
+        <button id="generateBtn" data-i18n="generateBtn">🔄 Générer Nouvelles Charges</button>
+      </div>
+
+      <div class="simulation-wrapper">
+        <div class="canvas-container">
+          <div class="canvas-header" data-i18n="canvasHeader">
+            🎯 Zone de Simulation - Glissez-déposez les charges
+          </div>
+          <canvas id="simulationCanvas" width="700" height="700"></canvas>
+          <div class="legend">
+            <h4 data-i18n="legendTitle">📋 Légende</h4>
+            <div class="legend-items">
+              <div class="legend-item">
+                <div class="legend-circle positive"></div>
+                <span class="legend-text" data-i18n="legendPositive">Charge positive (+)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-circle negative"></div>
+                <span class="legend-text" data-i18n="legendNegative">Charge négative (−)</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-circle point-m"></div>
+                <span class="legend-text" data-i18n="legendPointM">Point M (fixe)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-panel" id="results">
+          <h3 data-i18n="resultsTitle">📊 Résultats des Calculs</h3>
+          <p style="text-align: center; color: #999;" data-i18n="resultsPlaceholder">Générez des charges pour voir les résultats...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3 data-i18n="projectTitle">📚 Projet de l'Électrostatique</h3>
+      <div class="info-content">
+        <div class="info-item">
+          <strong data-i18n="firstName">👤 Prénom :</strong>
+          <span>Choaib</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="lastName">📝 Nom :</strong>
+          <span>ELHACHIMI</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="phone">📞 Numéro :</strong>
+          <span>0661585625</span>
+        </div>
+        <div class="info-item">
+          <strong data-i18n="email">📧 Email :</strong>
+          <span>choaib.elhachimi.6@gmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
